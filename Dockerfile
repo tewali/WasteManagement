@@ -8,6 +8,8 @@ COPY . .
 RUN npm run build
 
 FROM node:22.24.0-alpine AS runtime
+# The runtime uses local executables only. Keep npm and npx in build stages.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 RUN apk upgrade --no-cache && apk add --no-cache curl
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
